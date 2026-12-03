@@ -1,0 +1,6 @@
+XuperTV — adaptación experimental macOS ARM64
+Instala Node.js LTS ARM64 desde https://nodejs.org/.
+En Terminal escribe cd seguido de un espacio y arrastra esta carpeta a Terminal. Pulsa Enter.
+Ejecuta npm install y después npm start.
+Para generar el DMG: npm run build:mac. Resultado esperado en dist/.
+No se han instalado dependencias ni probado reproducción o empaquetado en macOS. El entorno de preparación no tiene acceso a npm. La aplicación original contiene conexiones a terceros y opciones de red que no han sido auditadas; utiliza únicamente contenido autorizado. El DMG no estará firmado ni notarizado.

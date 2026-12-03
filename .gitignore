@@ -1,9 +1,10 @@
-# Dependencies and build output
+# Dependencies and compiled applications
 node_modules/
 dist/
 *.dmg
 *.app/
-# Local files and credentials
+*.zip
+# Local state and secrets
 .DS_Store
 .env
 .env.*
@@ -13,6 +14,9 @@ dist/
 *.p12
 *.pfx
 .npmrc
-# Pending credential review: keep local and out of commits
-/service/magis.js
 /service/seeds-fallback.json
+# Third-party assets and catalog: redistribution rights pending
+/build/
+/ui/assets/
+/ui/images/
+/ui/data/

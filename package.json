@@ -1,0 +1,42 @@
+{
+  "name": "xupertv-3196-pc",
+  "productName": "XuperTV 3.1.96",
+  "version": "3.1.97",
+  "description": "Adaptación experimental de XuperTV para macOS ARM64",
+  "main": "main.js",
+  "license": "MIT",
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "hls.js": "1.7.4",
+    "mpegts.js": "1.8.2"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg --arm64"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.xupertv.desktop",
+    "productName": "XuperTV",
+    "asar": false,
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.entertainment",
+      "identity": null
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "desktop-dlna.js",
+      "service/**/*",
+      "ui/**/*",
+      "build/**/*",
+      "package.json"
+    ]
+  }
+}
