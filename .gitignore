@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.dmg
+*.app/
+# Local files and credentials
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+# Pending credential review: keep local and out of commits
+/service/magis.js
+/service/seeds-fallback.json
