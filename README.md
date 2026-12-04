@@ -55,3 +55,10 @@ No se publica el DMG: contiene recursos y dependencias cuya redistribución debe
 ## English
 
 Experimental Electron adaptation for macOS Apple Silicon. This private repository contains source code and real screenshots of the complete local installation. Screenshots demonstrate catalog display and navigation only; video/audio playback has not been tested. Session data, third-party assets, catalog data, dependencies and installers are excluded. This reduced source snapshot is not a standalone installable distribution. Original webOS and desktop authors are credited above; third-party rights and binary distribution remain pending.
+
+## Correcciones del reproductor y episodios — 3 de diciembre de 2026
+
+- El modo fluido mantiene la duración total del episodio al adelantar y no la sustituye por la duración del fragmento recibido. J/L utiliza los mismos controles de ±10 segundos.
+- El navegador de episodios calcula correctamente la siguiente página en series largas. El foco del ratón no desplaza automáticamente las filas de rangos, episodios o temporadas.
+- Prueba local: `node tests/player-regressions.cjs`. Comprueba 500 episodios, límite de la última página, avance/retroceso nativo y por relay, y foco con ratón/teclado.
+- Los dos scripts se actualizaron en la aplicación local desempaquetada, con copia previa de respaldo. El DMG original no se recompiló. La reproducción de un capítulo remoto completo no forma parte de estas pruebas.

@@ -442,6 +442,8 @@
       return /:8795\/[st]\//.test(u);
     }
     function getEffectiveDuration() {
+      // Relay media duration describes the current fragment, not the whole episode.
+      if (isRelayVod()) return parseClockSec(totTimeEl && totTimeEl.textContent);
       if (isFinite(video.duration) && video.duration > 180 && video.duration < 86400) return video.duration;
       if (liveBar && liveBar.classList.contains("is-active") && !isRelayVod()) return 0;
       var parsed = parseClockSec(totTimeEl && totTimeEl.textContent);
@@ -518,7 +520,7 @@
       if (!seekable && video.playbackRate !== 1) applySpeed(1);
       if (seekable) updateSubsButton();
 
-      if (seekable && !scrubbing && isFinite(video.duration) && video.duration > 180) {
+      if (seekable && !isRelayVod() && !scrubbing && isFinite(video.duration) && video.duration > 180) {
         var dur = video.duration;
         var cur = Math.max(0, Math.min(dur, Number(video.currentTime || 0)));
         var pct = (cur / dur) * 100;
@@ -995,10 +997,11 @@
       event.stopImmediatePropagation();
       if (video.paused) video.play().catch(function () {});
       else video.pause();
-    } else if ((key === "j" || key === "l") && video && isFinite(video.duration) && video.duration > 30) {
+    } else if ((key === "j" || key === "l") && video) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + (key === "l" ? 10 : -10)));
+      var seekButton = document.getElementById(key === "l" ? "dpb-fwd" : "dpb-back");
+      if (seekButton) seekButton.click();
     } else if ((key === "[" || key === "]") && video && isFinite(video.duration) && video.duration > 180) {
       event.preventDefault();
       event.stopImmediatePropagation();
