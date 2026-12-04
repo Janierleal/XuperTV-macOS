@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 51536)
-Total output lines: 7188
+Warning: truncated output (original token count: 51591)
+Total output lines: 7193
 
 /* =============================================================================
    XuperTV — Clean layer (loaded last)
@@ -3754,16 +3754,7 @@ body,
 }
 
 .account-avatar svg {
-  width: …1536 tokens truncated…height: auto !important;
-}
-
-.addons-panel .sp-global-note {
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-  font-size: 22px !important;
-  line-height: 32px !important;
-  color: #9ca3af !important;
+  width: …1591 tokens truncated…f !important;
   margin: 0 0 28px 0 !important;
   width: 100% !important;
   max-width: 1320px !important;
@@ -6962,4 +6953,9 @@ body.is-focused {
 .player-infobar {
   height: 156px !important; background: linear-gradient(180deg, transparent, rgba(5,7,11,.72) 26%, rgba(5,7,11,.96)) !important;
   border-top-color: rgba(255,255,255,.06) !important;
+}
+
+/* Recolor the inherited center playback indicator to match the Mac player. */
+.player-osd-icon {
+  filter: hue-rotate(195deg) saturate(.68) opacity(.86) drop-shadow(0 8px 26px rgba(16, 132, 255, .28)) !important;
 }
