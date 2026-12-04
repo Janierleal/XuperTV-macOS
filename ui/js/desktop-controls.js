@@ -566,7 +566,7 @@
       for (var li = 0; li < liveOnlyEls.length; li++) {
         liveOnlyEls[li].style.display = seekable ? "none" : "";
       }
-      playBtn.textContent = video.paused ? "Reproducir" : "Pausar";
+      playBtn.textContent = video.paused ? "▶" : "❚❚";
       var volIcon = (video.muted || video.volume === 0) ? "Sin audio" : (video.volume < 0.5 ? "Audio bajo" : "Audio");
       muteBtn.textContent = volIcon;
       if (liveMuteBtn) liveMuteBtn.textContent = volIcon;
@@ -1051,6 +1051,11 @@
       return;
     }
     if (!playerIsActive() || event.ctrlKey || event.shiftKey) return;
+    var openPanels = ["player-episodes", "player-channels", "player-categories", "player-playsetting-view", "dialog-playsettings"];
+    for (var pi = 0; pi < openPanels.length; pi++) {
+      var panel = document.getElementById(openPanels[pi]);
+      if (panel && panel.classList.contains("is-active")) return;
+    }
     var key = String(event.key || "").toLowerCase();
     var video = document.getElementById("player-video");
     if (key === "f") {
@@ -1066,11 +1071,26 @@
       event.stopImmediatePropagation();
       if (video.paused) video.play().catch(function () {});
       else video.pause();
-    } else if ((key === "j" || key === "l") && video) {
+    } else if ((key === "arrowleft" || key === "arrowright") && video && isFinite(video.duration) && video.duration > 0) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      var seekButton = document.getElementById(key === "l" ? "dpb-fwd" : "dpb-back");
-      if (seekButton) seekButton.click();
+      var seekMin = 0, seekMax = video.duration;
+      try {
+        if (video.seekable && video.seekable.length) {
+          var rangeIndex = 0, currentTime = video.currentTime;
+          for (var ri = 0; ri < video.seekable.length; ri++) {
+            if (currentTime >= video.seekable.start(ri) && currentTime <= video.seekable.end(ri)) { rangeIndex = ri; break; }
+          }
+          seekMin = video.seekable.start(rangeIndex);
+          seekMax = video.seekable.end(rangeIndex);
+        }
+        video.currentTime = Math.max(seekMin, Math.min(seekMax, video.currentTime + (key === "arrowright" ? 10 : -10)));
+      } catch (_) {}
+    } else if ((key === "arrowup" || key === "arrowdown") && video) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      video.muted = false;
+      video.volume = Math.max(0, Math.min(1, Math.round((video.volume + (key === "arrowup" ? 0.05 : -0.05)) * 100) / 100));
     } else if ((key === "[" || key === "]") && video && isFinite(video.duration) && video.duration > 180) {
       event.preventDefault();
       event.stopImmediatePropagation();
