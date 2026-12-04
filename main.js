@@ -115,7 +115,7 @@ else {
       backgroundColor: "#000000",
       title: "XuperTV para macOS",
       autoHideMenuBar: true,
-      icon: path.join(__dirname, "ui", "images", "logo-mark.png"),
+      icon: path.join(__dirname, "ui", "branding", "xupertv-macos.png"),
       webPreferences: {
         preload: path.join(__dirname, "preload.js"),
         nodeIntegration: false,

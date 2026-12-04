@@ -27,7 +27,8 @@
         "dmg"
       ],
       "category": "public.app-category.entertainment",
-      "identity": null
+      "identity": null,
+      "icon": "ui/branding/xupertv-macos.icns"
     },
     "files": [
       "main.js",
@@ -37,6 +38,9 @@
       "ui/**/*",
       "build/**/*",
       "package.json"
-    ]
+    ],
+    "dmg": {
+      "icon": "ui/branding/xupertv-macos.icns"
+    }
   }
 }
