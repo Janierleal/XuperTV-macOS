@@ -279,6 +279,8 @@
       '<button type="button" class="dpb-btn" id="dpb-back" title="Retroceder 10s (←)">↺ -10s</button>' +
       '<button type="button" class="dpb-btn dpb-play" id="dpb-play" title="Pausa / Reproducir (Espacio)">❚❚</button>' +
       '<button type="button" class="dpb-btn" id="dpb-fwd" title="Adelantar 10s (→)">+10s ↻</button>' +
+      '<button type="button" class="dpb-btn dpb-episodes" id="dpb-episodes" title="Ver capítulos">▤ Capítulos</button>' +
+      '<button type="button" class="dpb-btn dpb-next-episode" id="dpb-next-episode" title="Pasar al siguiente capítulo">Siguiente capítulo ›</button>' +
       '<button type="button" class="dpb-btn dpb-subs" id="dpb-subs" title="Subtítulos en español (CC)">CC Español</button>' +
       '<div class="dpb-speed-wrap" id="dpb-speed-wrap">' +
         '<button type="button" class="dpb-btn dpb-speed" id="dpb-speed" title="Elegir velocidad de reproducción ([ / ])">⚡ 1× ▾</button>' +
@@ -298,6 +300,58 @@
       '<button type="button" class="dpb-btn dpb-mute" id="dpb-mute" title="Silenciar (M)">🔊</button>' +
       '<input type="range" class="dpb-vol" id="dpb-vol" min="0" max="100" value="100" aria-label="Volumen">';
     bottomRow.appendChild(controls);
+
+    var skipIntroBtn = document.createElement("button");
+    skipIntroBtn.type = "button";
+    skipIntroBtn.id = "dpb-skip-intro";
+    skipIntroBtn.className = "dpb-skip-intro";
+    skipIntroBtn.textContent = "Omitir intro  ››";
+    skipIntroBtn.title = "Saltar 90 segundos de la introducción";
+    var playerStage = document.getElementById("player-stage");
+    if (playerStage) playerStage.appendChild(skipIntroBtn);
+
+    function hasEpisodePlayback() {
+      var state = window.__xuper && window.__xuper.state;
+      var item = state && state.playerItem;
+      return !!(state && state.playerMode === "vod" && item && (state.playerEpisode ||
+        (item.episodes && item.episodes.length) || (item.seasons && item.seasons.length)));
+    }
+    function syncEpisodeActions() {
+      var enabled = hasEpisodePlayback();
+      [document.getElementById("dpb-episodes"), document.getElementById("dpb-next-episode")].forEach(function (button) {
+        if (button) button.style.display = enabled ? "inline-flex" : "none";
+      });
+      if (skipIntroBtn) {
+        var time = Number(video.currentTime) || 0;
+        var duration = getEffectiveDuration();
+        skipIntroBtn.classList.toggle("is-visible", enabled && duration > 180 && time < Math.min(300, duration - 30));
+      }
+    }
+    var episodeListBtn = document.getElementById("dpb-episodes");
+    var nextEpisodeBtn = document.getElementById("dpb-next-episode");
+    if (episodeListBtn) episodeListBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (window.__xuper && typeof window.__xuper.openEpisodes === "function") window.__xuper.openEpisodes();
+      showBar();
+    });
+    if (nextEpisodeBtn) nextEpisodeBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (window.__xuper && typeof window.__xuper.nextEpisode === "function") window.__xuper.nextEpisode();
+      showBar();
+    });
+    skipIntroBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var dur = getEffectiveDuration();
+      if (dur > 180) {
+        var target = Math.min(dur - 5, Math.max(90, Math.min(150, (Number(video.currentTime) || 0) + 90)));
+        commitSeekRatio(target / dur);
+      }
+      showBar();
+    });
+    video.addEventListener("timeupdate", syncEpisodeActions);
+    video.addEventListener("loadedmetadata", syncEpisodeActions);
+    video.addEventListener("play", syncEpisodeActions);
+    syncEpisodeActions();
 
     if (topTools && !document.getElementById("dpb-live-exit")) {
       var liveExit = document.createElement("button");

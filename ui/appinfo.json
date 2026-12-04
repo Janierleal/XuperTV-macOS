@@ -1,7 +1,7 @@
 {
   "id": "com.webosflux.xuptertv.fidelity",
   "version": "3.1.97",
-  "vendor": "Janierleal",
+  "vendor": "jantec",
   "type": "web",
   "main": "index.html",
   "title": "XuperTV para macOS",

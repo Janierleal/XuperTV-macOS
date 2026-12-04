@@ -7015,3 +7015,48 @@ body.is-focused {
 #screen-home .home-theme-subtitle { margin-top: 4px; color: #9aa4b2; font-size: 15px; line-height: 22px; }
 #screen-home .home-notify { z-index: 36 !important; }
 #screen-home .home-port-credit { display: none !important; }
+
+/* Cinematic Mac player controls */
+#player-vod-infobar {
+  height: 365px !important;
+  background: linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.78) 48%, rgba(0,0,0,0) 100%) !important;
+}
+#player-vod-infobar .vod-infobar-poster { display: none !important; }
+#player-vod-infobar .vod-infobar-content {
+  left: 72px !important; right: 72px !important; bottom: 38px !important;
+  height: 190px !important; justify-content: flex-end !important;
+}
+#player-vod-infobar .vod-seekbar-row { margin-bottom: 18px !important; }
+#player-vod-infobar .vod-time-current,
+#player-vod-infobar .vod-time-total { font-size: 15px !important; line-height: 20px !important; }
+#player-vod-infobar .vod-seekbar { height: 7px !important; margin: 0 16px !important; }
+#player-vod-infobar .vod-seek-progress { background: #e50914 !important; box-shadow: 0 0 9px rgba(229,9,20,.55) !important; }
+#player-vod-infobar .vod-seek-thumb { width: 15px !important; height: 15px !important; margin: -7px 0 0 -7px !important; }
+#player-vod-infobar .vod-bottom-row {
+  align-items: flex-start !important; flex-direction: column !important;
+  justify-content: flex-end !important; gap: 12px !important;
+}
+#player-vod-infobar .vod-infobar-title {
+  width: 100% !important; max-width: 100% !important; flex: 0 0 auto !important;
+  color: #fff !important; font-size: 24px !important; line-height: 30px !important;
+  font-weight: 700 !important; letter-spacing: .1px !important;
+}
+.dpb-native-controls { gap: 9px !important; flex-wrap: wrap !important; }
+.dpb-btn {
+  min-height: 38px !important; padding: 8px 13px !important; border-radius: 8px !important;
+  background: rgba(35,39,46,.92) !important; border-color: rgba(255,255,255,.17) !important;
+  font-size: 13px !important; box-shadow: 0 4px 14px rgba(0,0,0,.25) !important;
+}
+.dpb-btn:hover { background: #343a44 !important; border-color: rgba(255,255,255,.65) !important; }
+.dpb-btn.dpb-play { background: #f5f6f8 !important; color: #111318 !important; border-color: #fff !important; }
+.dpb-btn.dpb-episodes, .dpb-btn.dpb-next-episode { background: rgba(10,132,255,.24) !important; border-color: rgba(10,132,255,.55) !important; }
+.dpb-btn.dpb-next-episode { background: #e50914 !important; border-color: #e50914 !important; }
+.dpb-btn.dpb-quality { background: rgba(255,255,255,.08) !important; color: #e9edf3 !important; }
+.dpb-skip-intro {
+  display: none; position: absolute; z-index: 16; right: 72px; bottom: 225px;
+  padding: 14px 22px; border: 1px solid rgba(255,255,255,.5); border-radius: 8px;
+  background: rgba(22,25,30,.9); color: #fff; font: 700 16px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 8px 26px rgba(0,0,0,.35); cursor: pointer;
+}
+.dpb-skip-intro.is-visible { display: inline-flex; align-items: center; }
+.dpb-skip-intro:hover { background: #e50914; border-color: #e50914; }
