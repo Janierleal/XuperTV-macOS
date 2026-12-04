@@ -283,7 +283,7 @@
       '<button type="button" class="dpb-btn dpb-next-episode" id="dpb-next-episode" title="Pasar al siguiente capítulo">Siguiente capítulo ›</button>' +
       '<button type="button" class="dpb-btn dpb-subs" id="dpb-subs" title="Subtítulos en español (CC)">CC Español</button>' +
       '<div class="dpb-speed-wrap" id="dpb-speed-wrap">' +
-        '<button type="button" class="dpb-btn dpb-speed" id="dpb-speed" title="Elegir velocidad de reproducción ([ / ])">⚡ 1× ▾</button>' +
+        '<button type="button" class="dpb-btn dpb-speed" id="dpb-speed" title="Elegir velocidad de reproducción ([ / ])">Velocidad 1×</button>' +
         '<div class="dpb-speed-menu" id="dpb-speed-menu">' +
           '<button type="button" class="dpb-speed-opt" data-rate="0.75">0.75×</button>' +
           '<button type="button" class="dpb-speed-opt is-active" data-rate="1">1× (Normal)</button>' +
@@ -297,7 +297,7 @@
         '</div>' +
       '</div>' +
       '<button type="button" class="dpb-btn dpb-quality" id="dpb-quality" title="Cambiar calidad de video">HD</button>' +
-      '<button type="button" class="dpb-btn dpb-mute" id="dpb-mute" title="Silenciar (M)">🔊</button>' +
+      '<button type="button" class="dpb-btn dpb-mute" id="dpb-mute" title="Silenciar (M)">Audio</button>' +
       '<input type="range" class="dpb-vol" id="dpb-vol" min="0" max="100" value="100" aria-label="Volumen">';
     bottomRow.appendChild(controls);
 
@@ -373,7 +373,7 @@
       liveMute.type = "button";
       liveMute.id = "dpb-live-mute";
       liveMute.className = "desktop-tool-button desktop-tool-secondary dpb-live-only";
-      liveMute.textContent = "🔊";
+      liveMute.textContent = "Audio";
       liveMute.title = "Silenciar (M)";
       liveMute.addEventListener("click", function (ev) {
         ev.stopPropagation();
@@ -404,7 +404,7 @@
       speedIdx = ((idx % speeds.length) + speeds.length) % speeds.length;
       var r = speeds[speedIdx];
       try { video.preservesPitch = true; video.playbackRate = r; } catch (_) {}
-      if (speedBtn) speedBtn.textContent = "⚡ " + r + "× ▾";
+      if (speedBtn) speedBtn.textContent = "Velocidad " + r + "×";
       if (speedMenu) {
         var opts = speedMenu.querySelectorAll(".dpb-speed-opt");
         for (var i = 0; i < opts.length; i++) {
@@ -566,8 +566,8 @@
       for (var li = 0; li < liveOnlyEls.length; li++) {
         liveOnlyEls[li].style.display = seekable ? "none" : "";
       }
-      playBtn.textContent = video.paused ? "▶" : "❚❚";
-      var volIcon = (video.muted || video.volume === 0) ? "🔇" : (video.volume < 0.5 ? "🔉" : "🔊");
+      playBtn.textContent = video.paused ? "Reproducir" : "Pausar";
+      var volIcon = (video.muted || video.volume === 0) ? "Sin audio" : (video.volume < 0.5 ? "Audio bajo" : "Audio");
       muteBtn.textContent = volIcon;
       if (liveMuteBtn) liveMuteBtn.textContent = volIcon;
       if (!scrubbing && volRange) volRange.value = String(Math.round((video.muted ? 0 : video.volume) * 100));
@@ -1081,7 +1081,7 @@
       video.preservesPitch = true;
       video.playbackRate = rates[nextIdx];
       var sb = document.getElementById("dpb-speed");
-      if (sb) sb.textContent = "⚡ " + rates[nextIdx] + "×";
+      if (sb) sb.textContent = "Velocidad " + rates[nextIdx] + "×";
     }
   }, true);
 
@@ -1102,7 +1102,7 @@
     fab.type = "button";
     fab.id = "desktop-catalog-fab";
     fab.className = "desktop-catalog-fab";
-    fab.textContent = "📚 Catálogo Completo (9.800+)";
+    fab.textContent = "Catálogo Completo (9.800+)";
     fab.title = "Explorar todas las películas, series, animes y novelas disponibles";
     homeScreen.appendChild(fab);
 
@@ -1117,11 +1117,11 @@
             '<div class="dcat-count" id="dcat-count">Cargando biblioteca completa…</div>' +
           '</div>' +
           '<div class="dcat-tabs" id="dcat-tabs">' +
-            '<button type="button" class="dcat-tab is-active" data-pt="movies">🎬 Películas</button>' +
-            '<button type="button" class="dcat-tab" data-pt="tvshows">📺 Series</button>' +
-            '<button type="button" class="dcat-tab" data-pt="animes">⛩ Anime</button>' +
-            '<button type="button" class="dcat-tab" data-pt="kids">🧒 Kids</button>' +
-            '<button type="button" class="dcat-tab" data-pt="novels">❤ Novelas</button>' +
+            '<button type="button" class="dcat-tab is-active" data-pt="movies">Películas</button>' +
+            '<button type="button" class="dcat-tab" data-pt="tvshows">Series</button>' +
+            '<button type="button" class="dcat-tab" data-pt="animes">Anime</button>' +
+            '<button type="button" class="dcat-tab" data-pt="kids">Kids</button>' +
+            '<button type="button" class="dcat-tab" data-pt="novels">Novelas</button>' +
           '</div>' +
           '<div class="dcat-controls">' +
             '<select id="dcat-sort" class="dcat-select" aria-label="Ordenar">' +
@@ -1181,12 +1181,12 @@
     function detectActiveHomeSection() {
       var sel = document.querySelector(".home-tabs .tab-item.is-selected .tab-title");
       var txt = (sel && sel.textContent || "").trim().toUpperCase();
-      if (txt.indexOf("SERIE") !== -1) return { pt: "tvshows", label: "📚 Ver las 1.188 Series →" };
-      if (txt.indexOf("ANIME") !== -1) return { pt: "animes", label: "📚 Ver los 987 Animes →" };
-      if (txt.indexOf("KIDS") !== -1 || txt.indexOf("INFANT") !== -1) return { pt: "kids", label: "📚 Ver todo Kids y Animación →" };
-      if (txt.indexOf("NOVELA") !== -1) return { pt: "novels", label: "📚 Ver las 47 Novelas →" };
-      if (txt.indexOf("PEL") !== -1) return { pt: "movies", label: "📚 Ver las 7.565 Películas →" };
-      return { pt: "movies", label: "📚 Catálogo Completo (9.800+)" };
+      if (txt.indexOf("SERIE") !== -1) return { pt: "tvshows", label: "Ver las 1.188 Series →" };
+      if (txt.indexOf("ANIME") !== -1) return { pt: "animes", label: "Ver los 987 Animes →" };
+      if (txt.indexOf("KIDS") !== -1 || txt.indexOf("INFANT") !== -1) return { pt: "kids", label: "Ver todo Kids y Animación →" };
+      if (txt.indexOf("NOVELA") !== -1) return { pt: "novels", label: "Ver las 47 Novelas →" };
+      if (txt.indexOf("PEL") !== -1) return { pt: "movies", label: "Ver las 7.565 Películas →" };
+      return { pt: "movies", label: "Catálogo Completo (9.800+)" };
     }
 
     function syncFabLabel() {

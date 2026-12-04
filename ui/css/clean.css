@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 51536)
+Total output lines: 7188
+
 /* =============================================================================
    XuperTV — Clean layer (loaded last)
    Only the in-player submenu and the "Ajuste de reproducir" sheet.
@@ -3751,233 +3754,7 @@ body,
 }
 
 .account-avatar svg {
-  width: 64px !important;
-  height: 64px !important;
-  margin: 0 !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-}
-
-.account-profile-info {
-  display: -webkit-box !important;
-  display: flex !important;
-  -webkit-box-orient: vertical !important;
-  -webkit-box-direction: normal !important;
-  flex-direction: column !important;
-  gap: 0 !important;
-}
-
-.account-number {
-  position: static !important;
-  font-size: 38px !important;
-  font-weight: 900 !important;
-  color: #ffffff !important;
-  letter-spacing: 0.5px !important;
-  line-height: 44px !important;
-  margin-bottom: 8px !important;
-}
-
-.account-badges-row {
-  display: -webkit-box !important;
-  display: flex !important;
-  -webkit-box-align: center !important;
-  align-items: center !important;
-  gap: 0 !important;
-}
-
-.account-badge {
-  padding: 6px 18px !important;
-  border-radius: 20px !important;
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1px !important;
-  text-transform: uppercase !important;
-}
-
-.account-badge:not(:last-child) {
-  margin-right: 12px !important;
-}
-
-.badge-vip {
-  background: rgba(10, 132, 255, 0.25) !important;
-  border: 1px solid #0A84FF !important;
-  color: #ffffff !important;
-}
-
-.badge-free {
-  background: rgba(34, 197, 94, 0.2) !important;
-  border: 1px solid #22c55e !important;
-  color: #4ade80 !important;
-}
-
-.badge-device {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
-}
-
-/* 3-Card Metrics Dashboard Grid (10-Foot UI Scale) */
-.account-metrics-grid {
-  display: -webkit-box !important;
-  display: flex !important;
-  gap: 0 !important;
-  margin-bottom: 32px !important;
-}
-
-.account-metric-card {
-  -webkit-box-flex: 1 !important;
-  flex: 1 1 0 !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 18px !important;
-  padding: 24px 28px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
-  display: -webkit-box !important;
-  display: flex !important;
-  -webkit-box-orient: vertical !important;
-  -webkit-box-direction: normal !important;
-  flex-direction: column !important;
-  gap: 0 !important;
-}
-
-.account-metric-card:not(:last-child) {
-  margin-right: 20px !important;
-}
-
-.account-metric-card .am-label {
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  letter-spacing: 1.5px !important;
-  text-transform: uppercase !important;
-  color: #0A84FF !important;
-  margin-bottom: 8px !important;
-}
-
-.account-metric-card .am-val {
-  font-size: 28px !important;
-  font-weight: 900 !important;
-  color: #ffffff !important;
-  letter-spacing: -0.3px !important;
-  line-height: 34px !important;
-}
-
-.account-metric-card .am-sub {
-  font-size: 18px !important;
-  color: #9ca3af !important;
-  font-weight: 600 !important;
-  margin-top: 4px !important;
-}
-
-/* Quick Actions Row */
-.account-actions-row {
-  position: static !important;
-  display: -webkit-box !important;
-  display: flex !important;
-  gap: 0 !important;
-  margin-bottom: 32px !important;
-}
-
-.account-action-btn:not(:last-child) {
-  margin-right: 18px !important;
-}
-
-.account-action-btn {
-  -webkit-box-flex: 1 !important;
-  flex: 1 1 0 !important;
-  height: 66px !important;
-  line-height: 62px !important;
-  padding: 0 32px !important;
-  border-radius: 18px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
-  font-size: 22px !important;
-  font-weight: 800 !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
-  display: -webkit-inline-box !important;
-  display: inline-flex !important;
-  -webkit-box-align: center !important;
-  align-items: center !important;
-  -webkit-box-pack: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  box-sizing: border-box !important;
-  transition: all 0.15s ease !important;
-}
-
-.account-action-btn.is-focused,
-.account-action-btn:hover {
-  background: -webkit-linear-gradient(135deg, #0A84FF 0%, #0060DF 100%) !important;
-  background: linear-gradient(135deg, #0A84FF 0%, #0060DF 100%) !important;
-  border: 2px solid #ffffff !important;
-  outline: none !important;
-  color: #ffffff !important;
-  -webkit-transform: scale(1.025) !important;
-  transform: scale(1.025) !important;
-  box-shadow: 0 0 0 2px #ffffff, 0 8px 24px rgba(10, 132, 255, 0.6) !important;
-  z-index: 10 !important;
-}
-
-/* Storage / Security Info Cards */
-.account-card {
-  position: static !important;
-  width: 100% !important;
-  background: rgba(255, 255, 255, 0.035) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
-  padding: 26px 32px !important;
-  box-sizing: border-box !important;
-}
-
-.account-card-title {
-  font-size: 26px !important;
-  font-weight: 800 !important;
-  color: #ffffff !important;
-  letter-spacing: -0.2px !important;
-  border-left: 5px solid #0A84FF !important;
-  padding-left: 14px !important;
-}
-
-.account-card-text {
-  font-size: 20px !important;
-  color: #d1d5db !important;
-  line-height: 28px !important;
-  margin-top: 10px !important;
-}
-
-/* Addons Panel in Settings - Modern Flow Layout, Zero Collisions */
-.addons-panel {
-  display: none !important;
-}
-
-.addons-panel.is-active {
-  display: -webkit-box !important;
-  display: flex !important;
-  -webkit-box-orient: vertical !important;
-  -webkit-box-direction: normal !important;
-  flex-direction: column !important;
-  -webkit-box-align: start !important;
-  align-items: flex-start !important;
-  padding: 48px 64px !important;
-  box-sizing: border-box !important;
-  height: 1080px !important;
-  overflow-y: auto !important;
-}
-
-.addons-panel .sp-title {
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-  font-size: 38px !important;
-  font-weight: 900 !important;
-  color: #ffffff !important;
-  border-left: 6px solid #0A84FF !important;
-  padding-left: 18px !important;
-  margin: 0 0 16px 0 !important;
-  line-height: 44px !important;
-  width: auto !important;
-  height: auto !important;
+  width: …1536 tokens truncated…height: auto !important;
 }
 
 .addons-panel .sp-global-note {
@@ -7060,3 +6837,129 @@ body.is-focused {
 }
 .dpb-skip-intro.is-visible { display: inline-flex; align-items: center; }
 .dpb-skip-intro:hover { background: #e50914; border-color: #e50914; }
+
+/* Full macOS player refresh: clear hierarchy, restrained blue accents */
+#screen-player { background: #050608 !important; }
+.player-stage { background: #050608 !important; }
+#player-video { background: #050608 !important; }
+
+/* VOD: title and actions sit above a full-width timeline. */
+#player-vod-infobar {
+  height: 420px !important;
+  background: linear-gradient(180deg, rgba(5,7,11,0) 0%, rgba(5,7,11,.48) 25%, rgba(5,7,11,.94) 75%, #050608 100%) !important;
+}
+#player-vod-infobar .vod-infobar-content {
+  left: 72px !important; right: 72px !important; bottom: 48px !important;
+  height: 255px !important; display: flex !important; flex-direction: column !important;
+  justify-content: flex-end !important;
+}
+#player-vod-infobar .vod-bottom-row {
+  order: 1 !important; align-items: flex-start !important; flex-direction: column !important;
+  justify-content: flex-end !important; gap: 14px !important; margin-bottom: 22px !important;
+}
+#player-vod-infobar .vod-infobar-title {
+  width: 100% !important; max-width: 100% !important; flex: 0 0 auto !important;
+  overflow: visible !important; color: #f7f9fc !important;
+  font: 700 29px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: -.3px !important; white-space: nowrap !important;
+}
+#player-vod-infobar .vod-infobar-title::before {
+  content: "REPRODUCIENDO"; display: block; margin-bottom: 8px;
+  color: #65b2ff; font-size: 11px; line-height: 14px; letter-spacing: 2px; font-weight: 800;
+}
+#player-vod-infobar .vod-mode-badge,
+#player-vod-infobar .vod-infobar-tips { display: none !important; }
+#player-vod-infobar .vod-seekbar-row {
+  order: 2 !important; width: 100% !important; margin: 0 !important; gap: 8px !important;
+}
+#player-vod-infobar .vod-time-current,
+#player-vod-infobar .vod-time-total {
+  width: 74px !important; color: #c5cbd4 !important;
+  font: 500 13px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+#player-vod-infobar .vod-seekbar {
+  height: 6px !important; margin: 0 8px !important; overflow: visible !important;
+  background: rgba(255,255,255,.22) !important; border-radius: 8px !important;
+}
+#player-vod-infobar .vod-seek-buffered { background: rgba(255,255,255,.38) !important; border-radius: 8px !important; }
+#player-vod-infobar .vod-seek-progress {
+  background: #1687ff !important; border-radius: 8px !important;
+  box-shadow: 0 0 12px rgba(22,135,255,.55) !important;
+}
+#player-vod-infobar .vod-seek-thumb {
+  width: 14px !important; height: 14px !important; margin: -7px 0 0 -7px !important;
+  background: #fff !important; box-shadow: 0 0 0 4px rgba(22,135,255,.24), 0 2px 8px #000 !important;
+}
+.dpb-native-controls { gap: 8px !important; flex-wrap: wrap !important; align-items: center !important; }
+.dpb-btn {
+  min-height: 40px !important; padding: 9px 15px !important; border-radius: 999px !important;
+  background: rgba(255,255,255,.09) !important; border-color: rgba(255,255,255,.14) !important;
+  color: #eef2f7 !important; font: 600 13px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  box-shadow: none !important; transform: none !important;
+}
+.dpb-btn:hover { background: rgba(255,255,255,.18) !important; border-color: rgba(255,255,255,.5) !important; }
+.dpb-btn.dpb-play { min-width: 48px !important; background: #f6f7f9 !important; color: #11151b !important; border-color: #f6f7f9 !important; }
+.dpb-btn.dpb-next-episode { background: #1687ff !important; color: #fff !important; border-color: #1687ff !important; }
+.dpb-btn.dpb-episodes { background: rgba(22,135,255,.17) !important; border-color: rgba(22,135,255,.48) !important; }
+.dpb-btn.dpb-quality { background: transparent !important; color: #c5cbd4 !important; }
+.dpb-skip-intro {
+  top: 42% !important; bottom: auto !important; right: 72px !important;
+  padding: 14px 22px !important; border-radius: 999px !important;
+  background: rgba(12,17,25,.94) !important; border: 1px solid rgba(109,183,255,.72) !important;
+  color: #f7f9fc !important; font: 700 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.42) !important;
+}
+.dpb-skip-intro:hover { background: #1687ff !important; border-color: #1687ff !important; }
+#screen-player:has(#player-vod-infobar.dpb-mouse-visible) .player-subtitles,
+#screen-player:has(#player-vod-infobar.is-visible) .player-subtitles { bottom: 340px !important; }
+
+/* Compact native-looking utility buttons in the top right. */
+.desktop-player-tools { top: 24px !important; right: 28px !important; gap: 9px !important; }
+.desktop-tool-button {
+  min-height: 40px !important; padding: 9px 14px !important; border-radius: 999px !important;
+  background: rgba(13,16,21,.78) !important; border-color: rgba(255,255,255,.15) !important;
+  color: #e9edf3 !important; font: 600 13px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25) !important; transform: none !important;
+}
+.desktop-tool-button:hover { background: rgba(37,44,54,.96) !important; border-color: rgba(255,255,255,.42) !important; }
+
+/* Episode chooser: a focused, blue-accented bottom drawer over the video. */
+.player-episodes {
+  height: 700px !important; padding: 42px 88px 32px !important;
+  border: 1px solid rgba(255,255,255,.10) !important; border-bottom: 0 !important;
+  border-radius: 22px 22px 0 0 !important;
+  background: linear-gradient(180deg, rgba(20,24,31,.99), rgba(9,11,15,.995)) !important;
+  box-shadow: 0 -24px 90px rgba(0,0,0,.72) !important;
+}
+.pe-title { font-size: 38px !important; line-height: 46px !important; letter-spacing: -.4px !important; }
+.pe-sub { color: #aab4c2 !important; font-size: 17px !important; }
+.pe-col-label { color: #8997a8 !important; font-size: 12px !important; letter-spacing: 1.8px !important; }
+.pe-season { border-radius: 999px !important; font-size: 16px !important; min-width: 180px !important; height: 52px !important; }
+.pe-season.is-selected { color: #fff !important; border-color: rgba(22,135,255,.65) !important; background: rgba(22,135,255,.18) !important; }
+.pe-season.is-focused { background: #1687ff !important; border-color: #fff !important; box-shadow: 0 5px 20px rgba(22,135,255,.3) !important; }
+.pe-ep { background: rgba(255,255,255,.035) !important; border-radius: 12px !important; border-color: transparent !important; }
+.pe-ep.is-focused { background: rgba(255,255,255,.11) !important; border-left-color: #1687ff !important; box-shadow: 0 8px 30px rgba(0,0,0,.4) !important; }
+.pe-ep.is-current { background: rgba(22,135,255,.12) !important; border-left-color: #1687ff !important; }
+.pe-ep.is-focused .pe-num, .pe-ep.is-current .pe-num { color: #fff !important; }
+.pe-ep.is-current .pe-badge { background: #1687ff !important; }
+.pe-page-button.is-focused, .pe-page-button:hover { background: #1687ff !important; border-color: #fff !important; }
+
+/* Live channel panel and on-screen guide match the VOD player palette. */
+.player-channels {
+  width: 520px !important; background: rgba(13,16,21,.98) !important;
+  border-right-color: rgba(255,255,255,.11) !important; box-shadow: 20px 0 60px rgba(0,0,0,.62) !important;
+}
+.player-channels .pc-header { height: 142px !important; padding: 20px 22px 14px !important; }
+.player-channels .pc-title { font-size: 27px !important; letter-spacing: -.2px !important; }
+.player-channels .pc-toolbar { gap: 7px !important; margin-top: 10px !important; }
+.player-channels .pc-toolbar-btn { height: 44px !important; min-height: 44px !important; border-radius: 999px !important; font-size: 15px !important; }
+.player-channels .pc-toolbar-btn.is-active,
+.player-channels .pc-toolbar-btn.is-focused { background: #1687ff !important; border-color: #fff !important; }
+.player-channels .pc-div { top: 142px !important; }
+.player-channels .pc-list { top: 144px !important; }
+.player-channels .pc-row, .pc-row { height: 82px !important; min-height: 82px !important; padding: 0 20px !important; }
+.player-channels .pc-row.is-focused, .pc-row.is-focused { background: rgba(22,135,255,.18) !important; border-left-color: #1687ff !important; }
+.player-infobar {
+  height: 156px !important; background: linear-gradient(180deg, transparent, rgba(5,7,11,.72) 26%, rgba(5,7,11,.96)) !important;
+  border-top-color: rgba(255,255,255,.06) !important;
+}
