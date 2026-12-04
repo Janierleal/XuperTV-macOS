@@ -62,3 +62,8 @@ Experimental Electron adaptation for macOS Apple Silicon. This private repositor
 - El navegador de episodios calcula correctamente la siguiente página en series largas. El foco del ratón no desplaza automáticamente las filas de rangos, episodios o temporadas.
 - Prueba local: `node tests/player-regressions.cjs`. Comprueba 500 episodios, límite de la última página, avance/retroceso nativo y por relay, y foco con ratón/teclado.
 - Los dos scripts se actualizaron en la aplicación local desempaquetada, con copia previa de respaldo. El DMG original no se recompiló. La reproducción de un capítulo remoto completo no forma parte de estas pruebas.
+
+## Ajustes de escritorio para macOS — 4 de diciembre de 2026
+
+- El aviso automático de actualizaciones de webOS no aparece al iniciar la adaptación de macOS. La comprobación manual desde Ajustes se conserva.
+- El buscador acepta escritura directa con el teclado físico en macOS y mantiene el teclado en pantalla para su uso con control remoto.
