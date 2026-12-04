@@ -2138,6 +2138,40 @@ body,
   color: #6b7280 !important;
 }
 
+.welcome-loading {
+  position: absolute !important;
+  left: 50% !important;
+  top: 756px !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.welcome-loader-ring {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, .18);
+  border-top-color: #77bfff;
+  border-radius: 50%;
+  animation: welcome-loader-spin .9s linear infinite;
+}
+
+.welcome-loader-label {
+  color: #8e929a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+}
+
+@keyframes welcome-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
 /* --- 3. Home Navigation: Modern Top Navigation Bar (Google TV / Apple TV Style) --- */
 .home-sidebar-bg {
   display: none !important;
