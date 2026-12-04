@@ -38,17 +38,22 @@ No se reinstalaron dependencias ni se recompiló la aplicación en esta revisió
 - `LICENSE.upstream` y `THIRD_PARTY.upstream.md` conservan sin cambios los avisos originales del port webOS. Sus rutas se refieren a ese proyecto original. El código local contiene adaptaciones posteriores y no se afirma identidad completa con una revisión del port webOS.
 - La licencia MIT del código no concede derechos sobre gráficos, fuente, marca ni catálogo. Esos recursos se mantienen fuera de esta copia. FFmpeg y las demás dependencias tienen sus propias condiciones; se conserva `service/ffmpeg-LICENSE.txt`.
 
-## Instalador local
+## Instalar en este Mac
 
-DMG localizado: `dist/XuperTV-3.1.97-arm64.dmg`, 143.439.552 bytes.
+El instalador ARM64 que ya se generó en este Mac está en `dist/XuperTV para macOS-3.1.97-arm64.dmg` (139 MB). Para instalarlo:
 
-SHA-256: `f5f59a41b0f8d487119da135ce9d0192e704078f54f0ecbbf19a7869e7fa000a`.
+1. En Finder, abre ese archivo `.dmg`.
+2. En la ventana que aparece, arrastra **XuperTV para macOS** a **Applications/Aplicaciones**.
+3. Cuando termine la copia, expulsa **XuperTV para macOS 3.1.97-arm64** desde Finder.
+4. Abre **Aplicaciones** y ejecuta **XuperTV para macOS**.
 
-No se publica el DMG: contiene recursos y dependencias cuya redistribución debe verificarse por separado. No hay una Release instalable. No hacer público este repositorio sin autorización.
+El ZIP de GitHub contiene el código fuente: no incluye `dist/` ni el instalador. La copia fuente de este repositorio tampoco es autónoma; faltan recursos y datos de catálogo que se excluyeron porque no se confirmó su permiso de redistribución. Por eso no hay todavía un DMG descargable desde GitHub.
+
+El DMG local incluye FFmpeg y recursos gráficos de terceros, y esta compilación no está firmada ni notarizada. Antes de ofrecerla a otras personas hay que verificar los derechos de todos los recursos incluidos y preparar una distribución firmada con sus avisos de licencia. El repositorio permanece privado.
 
 ## English
 
-Experimental Electron adaptation for macOS Apple Silicon. This private repository contains source code and the current XuperTV macOS logo. Outdated catalog screenshots were removed because they included third-party artwork. Session data, third-party assets, catalog data, dependencies and installers are excluded. This reduced source snapshot is not a standalone installable distribution. Original webOS and desktop authors are credited above; third-party rights and binary distribution remain pending.
+Experimental Electron adaptation for macOS Apple Silicon. This private repository contains source code and the current XuperTV macOS logo. Outdated catalog screenshots were removed because they included third-party artwork. The local installer is in `dist/XuperTV para macOS-3.1.97-arm64.dmg`; GitHub's ZIP is source only and is not installable. The DMG is not published while third-party asset rights and binary distribution remain pending. Original webOS and desktop authors are credited above.
 
 ## Correcciones del reproductor y episodios — 3 de diciembre de 2026
 
