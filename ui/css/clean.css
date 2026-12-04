@@ -6897,3 +6897,44 @@ body.is-focused {
   max-height: 72px !important;
 }
 
+
+
+/* macOS search layout and episode paging */
+.xuper-desktop #screen-search .search-keyboard { display: none; }
+.xuper-desktop #screen-search .desktop-search-bar {
+  position: absolute; left: 0; top: 0; width: 600px; height: 1080px;
+  display: block; background: rgba(0,0,0,.22);
+}
+.xuper-desktop #screen-search .desktop-search-title {
+  position: absolute; left: 62px; top: 145px; color: #fff;
+  font-size: 34px; font-weight: 700;
+}
+.xuper-desktop #screen-search .desktop-search-hint {
+  position: absolute; left: 62px; top: 198px; width: 470px;
+  color: #a3a29b; font-size: 22px; line-height: 1.5;
+}
+.xuper-desktop #screen-search .desktop-search-bar .kb-edit {
+  position: absolute; left: 60px; top: 65px; width: 480px; height: 62px;
+  text-align: left; border-radius: 12px;
+}
+.search-hot-header {
+  position: absolute; left: 63px; right: 62px; top: 74px; height: 48px;
+  display: flex; align-items: center; gap: 18px;
+}
+.search-hot-header .search-hot-title,
+.search-hot-header .search-hot-refresh,
+.search-hot-header .search-hot-total {
+  position: static; flex: 0 0 auto;
+}
+.search-hot-header .search-hot-total { margin-left: auto; }
+.search-hot-header .search-hot-refresh { cursor: pointer; }
+.pe-page-button {
+  display: block; margin: 8px 0 18px; padding: 16px 24px;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 10px;
+  background: #252a31; color: #f4f5f7; font: inherit; font-size: 22px;
+  cursor: pointer;
+}
+.pe-page-button.is-focused, .pe-page-button:hover {
+  border-color: #0a84ff; background: #153252;
+}
+.sp-subtitle-h, .sp-switch { top: 548px; }

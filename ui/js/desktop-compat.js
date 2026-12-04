@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   window.__XUPER_DESKTOP__ = true;
+  document.documentElement.classList.add("xuper-desktop");
   var info = {
     modelName: "Windows PC",
     manufacturer: "PC",
