@@ -69,3 +69,4 @@ Experimental Electron adaptation for macOS Apple Silicon. This private repositor
 - El buscador acepta escritura directa con el teclado físico en macOS y mantiene el teclado en pantalla para su uso con control remoto.
 - La interfaz usa fondos grafito y acentos azules estilo macOS; los indicadores de error y de emisión en vivo conservan sus colores semánticos.
 - Las capturas almacenadas se hicieron antes de este tema y aún muestran la paleta roja anterior.
+- Las pantallas de proyecto, ayuda y acerca de apuntan al perfil público `https://github.com/Janierleal`. Se conserva el crédito del proyecto original webOS y se indica que el repositorio de esta adaptación sigue privado.
