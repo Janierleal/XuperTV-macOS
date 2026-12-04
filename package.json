@@ -1,6 +1,6 @@
 {
-  "name": "xupertv-3196-pc",
-  "productName": "XuperTV 3.1.96",
+  "name": "xupertv-macos",
+  "productName": "XuperTV para macOS",
   "version": "3.1.97",
   "description": "Adaptación experimental de XuperTV para macOS ARM64",
   "main": "main.js",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "local.xupertv.desktop",
-    "productName": "XuperTV",
+    "productName": "XuperTV para macOS",
     "asar": false,
     "mac": {
       "target": [

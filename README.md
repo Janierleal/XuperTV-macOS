@@ -4,7 +4,7 @@ Adaptación experimental de XuperTV 3.1.97 para macOS Apple Silicon (ARM64), bas
 
 ## Capturas reales en macOS
 
-Capturas de la aplicación local abierta, tomadas el 2 de diciembre de 2026. Se observó el catálogo cargado y el cambio de sección. **No se verificó reproducción de vídeo, audio, DLNA ni estabilidad prolongada.** La ventana todavía conserva el título «para Windows» del port de escritorio; las imágenes se conservaron sin retocar.
+Capturas de la aplicación local abierta, tomadas el 2 de diciembre de 2026. Se observó el catálogo cargado y el cambio de sección. **No se verificó reproducción de vídeo, audio, DLNA ni estabilidad prolongada.** La barra de título y los controles de ventana se adaptan al nombre y al sistema macOS.
 
 ### Catálogo de películas
 

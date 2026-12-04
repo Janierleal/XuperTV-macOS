@@ -55,7 +55,7 @@ else {
     saveWindowConfig({ width: bounds.width, height: bounds.height, maximized: false });
   }
   function log() {
-    const line = "[XuperTV-3.1.96-PC] " + Array.from(arguments).map(x => String(x && x.stack || x)).join(" ") + "\n";
+    const line = "[XuperTV-3.1.97-macOS] " + Array.from(arguments).map(x => String(x && x.stack || x)).join(" ") + "\n";
     try { fs.appendFile(logPath, line, "utf8", () => {}); } catch (_) {}
     try { console.log(line.trim()); } catch (_) {}
   }
@@ -93,7 +93,7 @@ else {
       }
       function retry() {
         if (Date.now() - started > timeoutMs) {
-          return reject(new Error("El servicio local 3.1.96 no inició en el puerto " + process.env.XUPER_SERVICE_PORT));
+          return reject(new Error("El servicio local 3.1.97 no inició en el puerto " + process.env.XUPER_SERVICE_PORT));
         }
         setTimeout(check, 250);
       }
@@ -113,7 +113,7 @@ else {
       maximizable: true,
       show: false,
       backgroundColor: "#000000",
-      title: "XuperTV 3.1.96",
+      title: "XuperTV para macOS",
       autoHideMenuBar: true,
       icon: path.join(__dirname, "ui", "images", "logo-mark.png"),
       webPreferences: {
@@ -250,13 +250,13 @@ else {
 
       desktopService = require("./service/index.js");
       await waitForService(12000);
-      log("servicio local 3.1.96 listo en puerto " + process.env.XUPER_SERVICE_PORT);
+      log("servicio local 3.1.97 listo en puerto " + process.env.XUPER_SERVICE_PORT);
       await createWindow();
     } catch (err) {
       log("startup", err);
       await dialog.showMessageBox({
         type: "error",
-        title: "XuperTV 3.1.96 no pudo iniciar",
+        title: "XuperTV para macOS no pudo iniciar",
         message: err.message || String(err),
         detail: "Comprueba que el puerto 8915 no esté ocupado. Log: " + logPath,
         buttons: ["Cerrar"]
