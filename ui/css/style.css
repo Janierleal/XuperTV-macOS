@@ -18,7 +18,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #000000;
+  background: #111216;
   color: #ffffff;
   /* The APK bundles no UI font (only assets/amazingkids.otf for kids artwork).
      Android renders "sans-serif" (Roboto); webOS supplies its own sans face. */
@@ -96,7 +96,7 @@ div, section, span { outline: none; }
 /* =============================================================================
    HOME  (activity_home.xml)
    ============================================================================= */
-#screen-home { background: #0b0b0b; }        /* app:defaultBgId color_0b0b0b */
+#screen-home { background: #17181c; }        /* app:defaultBgId color_0b0b0b */
 
 /* ViewPager2 : match_parent, marginTop 93dp
    The pager keeps a 1920x940 viewport and slides the pages inside it. Keeping
@@ -910,7 +910,7 @@ div, section, span { outline: none; }
 /* =============================================================================
    VOD DETAILS  (activity_voddetails.xml + layout_vod_detail_*)
    ============================================================================= */
-#screen-detail { background: #000000; }
+#screen-detail { background: #17181c; }
 .detail-left {
   position: absolute;
   left: 80px; top: 50px;
@@ -1705,7 +1705,7 @@ div, section, span { outline: none; }
 /* =============================================================================
    SETTINGS  (activity_setting.xml)
    ============================================================================= */
-#screen-settings { background: #000000; }
+#screen-settings { background: #17181c; }
 .settings-menu {
   position: absolute;
   left: 0; top: 0;
@@ -3372,11 +3372,11 @@ div, section, span { outline: none; }
   color: #ffffff;
 }
 .psv-btn.is-focused {
-  background: -webkit-linear-gradient(135deg, #e50914 0%, #b80710 100%);
-  background: linear-gradient(135deg, #e50914 0%, #b80710 100%);
+  background: -webkit-linear-gradient(135deg, #0A84FF 0%, #0060DF 100%);
+  background: linear-gradient(135deg, #0A84FF 0%, #0060DF 100%);
   border: 2px solid #ffffff;
   outline: none;
-  box-shadow: 0 0 0 2px #ffffff, 0 8px 24px rgba(229, 9, 20, 0.6);
+  box-shadow: 0 0 0 2px #ffffff, 0 8px 24px rgba(10, 132, 255, 0.6);
   transform: scale(1.03);
   z-index: 10;
 }

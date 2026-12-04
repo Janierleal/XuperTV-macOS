@@ -67,3 +67,5 @@ Experimental Electron adaptation for macOS Apple Silicon. This private repositor
 
 - El aviso automático de actualizaciones de webOS no aparece al iniciar la adaptación de macOS. La comprobación manual desde Ajustes se conserva.
 - El buscador acepta escritura directa con el teclado físico en macOS y mantiene el teclado en pantalla para su uso con control remoto.
+- La interfaz usa fondos grafito y acentos azules estilo macOS; los indicadores de error y de emisión en vivo conservan sus colores semánticos.
+- Las capturas almacenadas se hicieron antes de este tema y aún muestran la paleta roja anterior.
