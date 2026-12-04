@@ -551,6 +551,7 @@
       if (curTimeEl) curTimeEl.textContent = fmtTime(target);
     }
     var seekWatchTimer = null;
+    var seekNoticeTimer = null;
     function commitSeekRatio(r, lastClientX) {
       var dur = getEffectiveDuration();
       if (dur <= 180) return;
@@ -569,7 +570,21 @@
       if (engine && engine.kind === "mpegts") {
         var maxBuf = 0;
         try { if (video.buffered && video.buffered.length) maxBuf = video.buffered.end(video.buffered.length - 1); } catch (_) {}
-        if (maxBuf <= 4 || target > maxBuf - 2) return;
+        if (maxBuf <= 4 || target > maxBuf - 2) {
+          var notice = document.getElementById("player-status");
+          if (notice) {
+            notice.textContent = "Esta fuente todavía no permite adelantar hasta esa parte.";
+            notice.classList.add("is-active");
+            if (seekNoticeTimer) clearTimeout(seekNoticeTimer);
+            seekNoticeTimer = setTimeout(function () {
+              notice.textContent = "";
+              notice.classList.remove("is-active");
+              seekNoticeTimer = null;
+            }, 2800);
+          }
+          showBar();
+          return;
+        }
       }
       if (seekWatchTimer) { clearTimeout(seekWatchTimer); seekWatchTimer = null; }
       try { video.currentTime = target; } catch (_) {}
