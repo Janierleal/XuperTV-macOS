@@ -306,26 +306,116 @@
     skipIntroBtn.id = "dpb-skip-intro";
     skipIntroBtn.className = "dpb-skip-intro";
     skipIntroBtn.textContent = "Omitir intro  ››";
-    skipIntroBtn.title = "Saltar 90 segundos de la introducción";
+    skipIntroBtn.title = "Saltar el opening cuando aparezca";
     var playerStage = document.getElementById("player-stage");
     if (playerStage) playerStage.appendChild(skipIntroBtn);
 
+    var introLookupKey = "", introLookupSeq = 0, introTiming = null, introCache = {};
     function hasEpisodePlayback() {
       var state = window.__xuper && window.__xuper.state;
       var item = state && state.playerItem;
       return !!(state && state.playerMode === "vod" && item && (state.playerEpisode ||
         (item.episodes && item.episodes.length) || (item.seasons && item.seasons.length)));
     }
+    function normalizeAnimeTitle(value) {
+      return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/\b(?:episode|episodio|capitulo|chapter)\s*\d+.*$/i, "")
+        .replace(/\b(?:temporada|season|parte|part|volumen|volume|t)\s*\d+.*$/i, "")
+        .replace(/[：:：._-]+/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function requestJson(url) {
+      return fetch(url, { method: "GET", mode: "cors", credentials: "omit" }).then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      });
+    }
+    function resolveMalId(item, title) {
+      var direct = Number(item.mal_id || item.malId || item.myanimelistId || item.myAnimeListId || item.animeMalId);
+      if (direct > 0) return Promise.resolve(direct);
+      var titleKey = normalizeAnimeTitle(title);
+      var cached = introCache["mal:" + titleKey];
+      if (cached) return Promise.resolve(cached);
+      var stored = null;
+      try { stored = JSON.parse(localStorage.getItem("xuper_aniskip_mal_v1:" + titleKey) || "null"); } catch (_) {}
+      if (stored && stored.expires > Date.now()) {
+        introCache["mal:" + titleKey] = Number(stored.id) || 0;
+        return Promise.resolve(Number(stored.id) || null);
+      }
+      return requestJson("https://api.jikan.moe/v4/anime?q=" + encodeURIComponent(title) + "&limit=8&sfw=true")
+        .then(function (payload) {
+          var rows = payload && payload.data || [], wanted = titleKey, match = null;
+          for (var i = 0; i < rows.length; i++) {
+            var anime = rows[i], names = [anime.title, anime.title_english, anime.title_japanese].concat(anime.title_synonyms || []);
+            for (var n = 0; n < names.length; n++) {
+              if (normalizeAnimeTitle(names[n]) === wanted) { match = anime; break; }
+            }
+            if (match) break;
+          }
+          var malId = match && Number(match.mal_id) || 0;
+          introCache["mal:" + titleKey] = malId;
+          try { localStorage.setItem("xuper_aniskip_mal_v1:" + titleKey, JSON.stringify({ id: malId, expires: Date.now() + (malId ? 30 : 3) * 86400000 })); } catch (_) {}
+          return malId || null;
+        });
+    }
+    function findAnimeOpening() {
+      var state = window.__xuper && window.__xuper.state, item = state && state.playerItem, episode = state && state.playerEpisode;
+      var duration = Number(video.duration), number = parseInt(episode && (episode.number || episode.seriesNumber || episode.episodeNumber || episode.episode), 10);
+      if (!item || !episode || !isFinite(duration) || duration < 180 || !isFinite(number) || number < 1) return null;
+      var markers = [item.category, item.row, item.alias, item.kind, item.type, item.mediaType,
+        item.homeSection, item.collection, item.section, item.contentType, item.programType,
+        item.catalogType, item.genres, item.tags];
+      if (!markers.some(function (x) { return /anime|anim[eé]/i.test(String(x || "")); })) return null;
+      var title = String(item.title || item.name || item.programName || item.original_title || "").trim();
+      if (!title) return null;
+      return { item: item, episode: episode, title: title, number: number, duration: duration };
+    }
+    function ensureIntroTiming() {
+      var info = findAnimeOpening();
+      var key = info ? [String(info.item.id || info.title), String(info.episode.id || info.number), info.duration.toFixed(1)].join("|") : "";
+      if (key === introLookupKey) return;
+      introLookupKey = key; introTiming = null;
+      var requestId = ++introLookupSeq;
+      if (!info) return;
+      var cacheKey = "op:" + normalizeAnimeTitle(info.title) + ":" + info.number + ":" + Math.round(info.duration);
+      var cached = introCache[cacheKey];
+      if (cached) { introTiming = cached; return; }
+      var stored = null;
+      try { stored = JSON.parse(localStorage.getItem("xuper_aniskip:" + cacheKey) || "null"); } catch (_) {}
+      if (stored && stored.expires > Date.now()) {
+        if (stored.start >= 0 && stored.end > stored.start) {
+          introCache[cacheKey] = { start: stored.start, end: stored.end };
+          introTiming = introCache[cacheKey];
+        }
+        return;
+      }
+      resolveMalId(info.item, info.title).then(function (malId) {
+        if (!malId) return null;
+        var url = "https://api.aniskip.com/v2/skip-times/" + malId + "/" + info.number + "?types=op&episodeLength=" + encodeURIComponent(info.duration.toFixed(3));
+        return requestJson(url);
+      }).then(function (payload) {
+        if (requestId !== introLookupSeq || !payload) return;
+        if (!payload.found || !payload.results) {
+          try { localStorage.setItem("xuper_aniskip:" + cacheKey, JSON.stringify({ notFound: true, expires: Date.now() + 86400000 })); } catch (_) {}
+          return;
+        }
+        var result = payload.results.find(function (entry) { return entry.skipType === "op" && entry.interval; });
+        if (!result) return;
+        var start = Number(result.interval.startTime), end = Number(result.interval.endTime);
+        if (!isFinite(start) || !isFinite(end) || start < 0 || end <= start || end - start > 240 || end > info.duration + 5) return;
+        introTiming = { start: start, end: end };
+        introCache[cacheKey] = introTiming;
+        try { localStorage.setItem("xuper_aniskip:" + cacheKey, JSON.stringify({ start: start, end: end, expires: Date.now() + 30 * 86400000 })); } catch (_) {}
+      }).catch(function () { /* Intro timing is optional when the services are unavailable. */ });
+    }
     function syncEpisodeActions() {
       var enabled = hasEpisodePlayback();
       [document.getElementById("dpb-episodes"), document.getElementById("dpb-next-episode")].forEach(function (button) {
         if (button) button.style.display = enabled ? "inline-flex" : "none";
       });
-      if (skipIntroBtn) {
-        var time = Number(video.currentTime) || 0;
-        var duration = getEffectiveDuration();
-        skipIntroBtn.classList.toggle("is-visible", enabled && duration > 180 && time < Math.min(300, duration - 30));
-      }
+      ensureIntroTiming();
+      var time = Number(video.currentTime) || 0, range = introTiming;
+      var showIntro = !!(enabled && range && time >= Math.max(0, range.start - 8) && time < range.end);
+      skipIntroBtn.classList.toggle("is-visible", showIntro);
     }
     var episodeListBtn = document.getElementById("dpb-episodes");
     var nextEpisodeBtn = document.getElementById("dpb-next-episode");
@@ -342,9 +432,8 @@
     skipIntroBtn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       var dur = getEffectiveDuration();
-      if (dur > 180) {
-        var target = Math.min(dur - 5, Math.max(90, Math.min(150, (Number(video.currentTime) || 0) + 90)));
-        commitSeekRatio(target / dur);
+      if (introTiming && dur > 0 && Number(video.currentTime) < introTiming.end) {
+        commitSeekRatio(Math.min(1, introTiming.end / dur));
       }
       showBar();
     });
